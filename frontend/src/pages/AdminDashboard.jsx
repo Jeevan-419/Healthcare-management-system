@@ -224,8 +224,12 @@ const AdminDashboard = () => {
                          <tr key={inv._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors text-sm">
                            <td className="px-6 py-4 text-slate-400 font-mono text-xs">{inv._id.substring(0, 8)}...</td>
                            <td className="px-6 py-4 text-slate-600 dark:text-slate-300">{formatDate(inv.createdAt)}</td>
-                           <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">Dr. {inv.doctor?.name}</td>
-                           <td className="px-6 py-4 text-slate-600 dark:text-slate-300">{inv.patient?.name}</td>
+                           <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">
+                             {inv.doctor ? `Dr. ${inv.doctor.name}` : <span className="text-slate-400 italic">Unknown Doctor</span>}
+                           </td>
+                           <td className="px-6 py-4 text-slate-600 dark:text-slate-300">
+                             {inv.patient ? inv.patient.name : <span className="text-slate-400 italic">Unknown Patient</span>}
+                           </td>
                            <td className="px-6 py-4 text-right font-semibold text-slate-800 dark:text-slate-200">₹{inv.amount.toFixed(2)}</td>
                            <td className="px-6 py-4 text-center">
                              <span className={`inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${inv.status === 'Paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
@@ -242,7 +246,6 @@ const AdminDashboard = () => {
           </div>
         )}
 
-        {/* Existing Tabs rendering logic goes here (simplified for brevity) */}
         {activeTab !== 'financials' && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
              <div className="mb-6 flex justify-between items-end">
@@ -289,12 +292,16 @@ const AdminDashboard = () => {
                        </tr>
                      )))}
                      {activeTab === 'appointments' && (appointments.length === 0 ? (
-                       <tr><td colSpan="4" className="px-6 py-8 text-center text-slate-500">No bookings found.</td></tr>
+                       <tr><td colSpan="5" className="px-6 py-8 text-center text-slate-500">No bookings found.</td></tr>
                      ) : appointments.slice().reverse().map(item => (
                        <tr key={item._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 text-sm transition-colors">
                          <td className="px-6 py-4 text-slate-500">{item.date} {item.time}</td>
-                         <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">{item.patient?.name}</td>
-                         <td className="px-6 py-4 text-slate-600 dark:text-slate-300">Dr. {item.doctor?.name}</td>
+                         <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">
+                           {item.patient ? item.patient.name : <span className="text-slate-400 italic">Unknown Patient</span>}
+                         </td>
+                         <td className="px-6 py-4 text-slate-600 dark:text-slate-300">
+                           {item.doctor ? `Dr. ${item.doctor.name}` : <span className="text-slate-400 italic">Unknown Doctor</span>}
+                         </td>
                          <td className="px-6 py-4"><span className={`inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${item.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700'}`}>{item.status}</span></td>
                        </tr>
                      )))}
@@ -304,8 +311,12 @@ const AdminDashboard = () => {
                      ) : records.slice().reverse().map(item => (
                        <tr key={item._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 text-sm transition-colors">
                          <td className="px-6 py-4 text-slate-500">{formatDate(item.createdAt)}</td>
-                         <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">{item.patient?.name}</td>
-                         <td className="px-6 py-4 text-slate-600 dark:text-slate-300">Dr. {item.doctor?.name}</td>
+                         <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">
+                           {item.patient ? item.patient.name : <span className="text-slate-400 italic">Unknown Patient</span>}
+                         </td>
+                         <td className="px-6 py-4 text-slate-600 dark:text-slate-300">
+                           {item.doctor ? `Dr. ${item.doctor.name}` : <span className="text-slate-400 italic">Unknown Doctor</span>}
+                         </td>
                          <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">{item.diagnosis}</td>
                        </tr>
                      )))}
@@ -315,8 +326,12 @@ const AdminDashboard = () => {
                      ) : prescriptions.slice().reverse().map(item => (
                        <tr key={item._id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 text-sm transition-colors">
                          <td className="px-6 py-4 text-slate-500">{formatDate(item.createdAt)}</td>
-                         <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">{item.patient?.name}</td>
-                         <td className="px-6 py-4 text-slate-600 dark:text-slate-300">Dr. {item.doctor?.name}</td>
+                         <td className="px-6 py-4 font-medium text-slate-800 dark:text-slate-200">
+                           {item.patient ? item.patient.name : <span className="text-slate-400 italic">Unknown Patient</span>}
+                         </td>
+                         <td className="px-6 py-4 text-slate-600 dark:text-slate-300">
+                           {item.doctor ? `Dr. ${item.doctor.name}` : <span className="text-slate-400 italic">Unknown Doctor</span>}
+                         </td>
                          <td className="px-6 py-4"><span className="bg-primary-100 text-primary-700 px-2 py-1 rounded font-bold">{item.medications?.length || 0}</span> Meds</td>
                        </tr>
                      )))}
